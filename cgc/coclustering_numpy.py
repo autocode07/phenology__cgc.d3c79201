@@ -32,13 +32,6 @@ def _min_dist_numba(Z, clusters, labels, CoCavg, max=np.nan_to_num(np.inf)):
 
     min_d = np.full(m, max)  # Initialize with largest float
     clusters_new = np.zeros(m, dtype=numba.types.int64)
-    for ir in range(k):
-        # Calculate distance for cluster ir
-        d = sum[ir] - np.dot(Z, np.log(Y[:, ir]))
-        # If distance is smaller then previous assignment, reassign
-        smaller = d < min_d
-        min_d = smaller * d + ~smaller * min_d
-        clusters_new = smaller * ir + ~smaller * clusters_new
     return clusters_new, min_d
 
 
