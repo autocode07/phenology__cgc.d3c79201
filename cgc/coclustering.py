@@ -91,29 +91,6 @@ class Coclustering(object):
 
         self.client = None
 
-    def run_with_dask(self, client=None, low_memory=True):
-        """
-        Run the co-clustering analysis using Dask.
-
-        :param client: Dask client. If not specified, the default
-            `LocalCluster` is employed.
-        :type client: dask.distributed.Client, optional
-        :param low_memory: If False, all runs are submitted to the Dask cluster
-            (experimental feature, discouraged).
-        :type low_memory: bool, optional
-        :return: Co-clustering results.
-        :type: cgc.coclustering.CoclusteringResults
-        """
-        self.client = client if client is not None else Client()
-
-        if low_memory:
-            self._dask_runs_memory()
-        else:
-            self._dask_runs_performance()
-
-        self.results.write(filename=self.output_filename)
-        return self.results
-
     def run_with_threads(self, nthreads=1, low_memory=False):
         """
         Run the co-clustering using an algorithm based on Numpy plus threading
