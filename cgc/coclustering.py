@@ -145,11 +145,6 @@ class Coclustering(object):
                 logger.info(f'Retrieving run {self.results.nruns_completed}')
                 converged, niters, row, col, e = future.result()
                 logger.info(f'Error = {e}')
-                if converged:
-                    logger.info(f'Run converged in {niters} iterations')
-                    self.results.nruns_converged += 1
-                else:
-                    logger.warning(f'Run not converged in {niters} iterations')
                 if self.results.error is None or e < self.results.error:
                     self.results.row_clusters = row
                     self.results.col_clusters = col
